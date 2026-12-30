@@ -1,5 +1,7 @@
 # NixOS Win98
 
+Prefer Aero? See [NixOS Win7](https://github.com/bobberb/nixos-win7).
+
 A Windows 98-style desktop on stock KDE Plasma 6. Reactionary98 supplies the window frames and colours, SE98 draws GTK controls, and Chicago95 fills gaps in the icon set. The same look extends to the boot splash, sign-in screen and LibreOffice.
 
 | Boot · SE98 Plymouth | Login · Reactionary SDDM |
