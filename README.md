@@ -4,7 +4,14 @@ A Windows 98-style desktop on stock KDE Plasma 6. Reactionary98 supplies the win
 
 ![Plasma desktop in a clean NixOS VM](screenshots/desktop.png)
 
+| Day · Reactionary98 | Night · Reactionary98Dark |
+| --- | --- |
+| ![KWrite and KCalc by day](screenshots/apps-day.png) | ![KWrite and KCalc at night](screenshots/apps-night.png) |
+| ![Start menu by day](screenshots/start-day.png) | ![Start menu at night](screenshots/start-night.png) |
+
 ![Dolphin file manager](screenshots/files.png)
+
+![LibreOffice Writer with SE98 controls and Chicago95 toolbar icons](screenshots/writer.png)
 
 ## Use it on an existing Plasma desktop
 
