@@ -5,6 +5,9 @@
   nodes.desktop = {pkgs, ...}: {
     imports = [self.nixosModules.default home-manager.nixosModules.home-manager];
     virtualisation = { memorySize = 4096; cores = 4; };
+    environment.etc."teal.png".source = pkgs.runCommand "teal.png" {} ''
+      ${pkgs.imagemagick}/bin/magick -size 16x10 xc:'#008080' png:"$out"
+    '';
     services.desktopManager.plasma6.enable = true;
     services.displayManager = {
       sddm.enable = true;
@@ -45,6 +48,8 @@
 
     desktop.wait_until_succeeds("grep -i windows98 /home/demo/.config/kdedefaults/kwinrc", timeout=180)
     desktop.sleep(25)
+    desktop.succeed("runuser -u demo -- env XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --wait --collect /run/current-system/sw/bin/plasma-apply-wallpaperimage /etc/teal.png")
+    desktop.sleep(5)
     desktop.screenshot("desktop")
     desktop.send_key("meta_l-e")
     capture("files", "Documents|Downloads")
@@ -70,10 +75,14 @@
             desktop.wait_until_succeeds("grep -i windows98-dark /home/demo/.config/kdedefaults/kwinrc", timeout=90)
         desktop.sleep(35)
         desktop.screenshot("apps-" + mode)
+        desktop.send_key("meta_l-d")
+        desktop.sleep(5)
         desktop.send_key("meta_l")
         desktop.sleep(25)
         desktop.screenshot("start-" + mode)
         desktop.send_key("esc")
         desktop.sleep(10)
+        desktop.send_key("meta_l-d")
+        desktop.sleep(5)
   '';
 }

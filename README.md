@@ -60,6 +60,8 @@ Rebuild and log into Plasma. The Home Manager module includes plasma-manager. If
 
 ## Reproduce the gallery
 
+The desktop gallery uses classic Windows teal (`#008080`) in both light and dark mode. The demo wallpaper is not applied to your account.
+
 On x86-64 Linux with KVM available to the Nix builder:
 
 ```sh

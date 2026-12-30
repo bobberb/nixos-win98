@@ -36,6 +36,7 @@
     desktop.wait_until_succeeds("pgrep -af '^/.*sddm-greeter.*themes/reactionary'", timeout=90)
     desktop.wait_for_text("Password|Welcome|User name", timeout=180)
     desktop.fail("journalctl -b -u display-manager | grep -F 'Fallback to embedded theme'")
+    desktop.sleep(3)  # Allow the greeter to finish painting after OCR.
     desktop.screenshot("login")
   '';
 }
