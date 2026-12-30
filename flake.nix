@@ -94,6 +94,7 @@
     checks = forAllSystems (system:
       self.packages.${system}
       // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+        boot-gallery = nixpkgs.legacyPackages.${system}.testers.runNixOSTest (import ./boot-gallery.nix {inherit self;});
         gallery = nixpkgs.legacyPackages.${system}.testers.runNixOSTest (import ./gallery.nix {
           inherit self home-manager;
         });

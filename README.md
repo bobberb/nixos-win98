@@ -2,6 +2,10 @@
 
 A Windows 98-style desktop on stock KDE Plasma 6. Reactionary98 supplies the window frames and colours, SE98 draws GTK controls, and Chicago95 fills gaps in the icon set. The same look extends to the boot splash, sign-in screen and LibreOffice.
 
+| Boot · SE98 Plymouth | Login · Reactionary SDDM |
+| --- | --- |
+| ![Boot splash](screenshots/boot.png) | ![Login screen](screenshots/login.png) |
+
 ![Plasma desktop in a clean NixOS VM](screenshots/desktop.png)
 
 | Day · Reactionary98 | Night · Reactionary98Dark |
@@ -60,9 +64,12 @@ On x86-64 Linux with KVM available to the Nix builder:
 
 ```sh
 nix build .#checks.x86_64-linux.gallery
+nix build .#checks.x86_64-linux.boot-gallery -o result-boot
 ```
 
 [The VM](gallery.nix) signs in automatically as `demo` and captures the guest display, not the host. Auto-login is only for this disposable test. Run `nix flake check` to also build the individual packages.
+
+The [boot VM](boot-gallery.nix) pauses Plymouth before sign-in, then starts SDDM without auto-login. Its screenshots are `result-boot/boot.png` and `result-boot/login.png`.
 
 ## Design and contributions
 
